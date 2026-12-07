@@ -1,0 +1,39 @@
+# Запуск на сервере из готовых образов Docker Hub.
+# Файл на сервере лежит как /opt/email-writer/docker-compose.yml рядом с .env.
+# Ник: natalyalemeshchenko. Тег: latest. Те же значения прописаны в update-containers.sh.
+
+services:
+  # Имя сервиса backend — по нему фронтенд находит API внутри сети.
+  backend:
+    # Образ бэкенда. При смене тега поправьте и BACKEND_IMAGE в update-containers.sh.
+    image: natalyalemeshchenko/email-backend:latest
+    # Имя контейнера в `docker ps`. Можно заменить, на работу сети это не влияет.
+    container_name: email-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Снаружи API можно открыть и напрямую. Страница ходит через фронтенд.
+      # 8001, а не 8000: на этом сервере 8000 уже занят проектом target-ads.
+      - "8001:8000"
+    networks:
+      - email-writer
+
+  frontend:
+    image: natalyalemeshchenko/email-frontend:latest
+    container_name: email-frontend
+    restart: unless-stopped
+    ports:
+      # Сайт открывается по адресу сервера на порту 8080.
+      # 80 уже занят проектом target-ads.
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - email-writer
+
+networks:
+  # Одна общая bridge-сеть: контейнеры видят друг друга по именам сервисов.
+  email-writer:
+    name: email-writer
+    driver: bridge

@@ -1,0 +1,15 @@
+# Прокси OpenAI-совместимого API. Значения переносятся в .env.
+BASE_URL=https://api.proxyapi.ru/v1
+API_KEY=
+
+# Модель для текста письма.
+TEXT_MODEL=openai/gpt-4o-mini
+
+# Простая модель иллюстрации к письму.
+IMAGE_MODEL=black-forest-labs/flux-3-image-klein
+
+# Better Stack. В интерфейсе это Source token и Ingesting host
+# на странице подключения источника, в инструкции для Python.
+# Хост берите со своего источника, образец s123 подставлять не нужно.
+LOGTAIL_SOURCE_TOKEN=
+LOGTAIL_HOST=
